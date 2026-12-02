@@ -1,0 +1,19 @@
+{
+  "routes": [
+    { "path": "/", "title": "Início — LucianoRocha.dev.br" },
+    { "path": "/blog", "title": "Blog — LucianoRocha.dev.br" },
+    { "path": "/categoria/desenvolvimento", "title": "Desenvolvimento — LucianoRocha.dev.br" },
+    { "path": "/categoria/carreira-em-ti", "title": "Carreira em TI — LucianoRocha.dev.br" },
+    { "path": "/categoria/ferramentas-e-tecnologia", "title": "Ferramentas e Tecnologia — LucianoRocha.dev.br" },
+    { "path": "/artigo/:slug", "title": "Artigo — LucianoRocha.dev.br" },
+    { "path": "/projetos", "title": "Projetos — LucianoRocha.dev.br" },
+    { "path": "/projeto/:slug", "title": "Projeto — LucianoRocha.dev.br" },
+    { "path": "/sobre", "title": "Sobre — LucianoRocha.dev.br" },
+    { "path": "/parcerias", "title": "Parcerias — LucianoRocha.dev.br" },
+    { "path": "/contato", "title": "Contato — LucianoRocha.dev.br" },
+    { "path": "/privacidade", "title": "Política de Privacidade — LucianoRocha.dev.br" },
+    { "path": "/cookies", "title": "Política de Cookies — LucianoRocha.dev.br" },
+    { "path": "/termos-de-uso", "title": "Termos de Uso — LucianoRocha.dev.br" },
+    { "path": "/admin", "title": "Administração — LucianoRocha.dev.br" }
+  ]
+}
