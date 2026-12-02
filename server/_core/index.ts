@@ -19,7 +19,7 @@ async function startServer() {
     res.type("text/plain").send("User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: https://lucianorocha.dev.br/sitemap.xml\n");
   });
   app.get("/sitemap.xml", (_req, res) => {
-    const routes = ["/", "/blog", "/categoria/desenvolvimento", "/categoria/carreira-em-ti", "/categoria/ferramentas-e-tecnologia", "/artigo/pensar-melhor-antes-de-escrever-codigo", "/artigo/documentacao-que-ajuda-o-time-a-andar", "/artigo/carreira-tecnica-sem-corrida-infinita", "/artigo/ferramentas-devem-reduzir-friccao", "/projetos", "/projeto/ti-vagas", "/projeto/matchcv", "/projeto/bustrack", "/projeto/cloud-energy-monitor", "/projeto/service-flow-api", "/sobre", "/parcerias", "/contato", "/privacidade", "/cookies", "/termos-de-uso"];
+    const routes = ["/", "/blog", "/categoria/desenvolvimento", "/categoria/carreira-em-ti", "/categoria/ferramentas-e-tecnologia", "/artigo/pensar-melhor-antes-de-escrever-codigo", "/artigo/documentacao-que-ajuda-o-time-a-andar", "/artigo/carreira-tecnica-sem-corrida-infinita", "/artigo/ferramentas-devem-reduzir-friccao", "/projetos", "/projeto/ti-vagas", "/projeto/matchcv", "/projeto/bustrack", "/projeto/bustrack-go", "/projeto/cloud-energy-monitor", "/projeto/service-flow-api", "/sobre", "/parcerias", "/contato", "/privacidade", "/cookies", "/termos-de-uso"];
     const urls = routes.map(route => `<url><loc>https://lucianorocha.dev.br${route}</loc></url>`).join("");
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`);
   });

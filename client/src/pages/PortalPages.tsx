@@ -1,10 +1,18 @@
 import { ArrowLeft, ArrowUpRight, Check, LockKeyhole, Mail, Send, ShieldCheck } from "lucide-react";
 import { FormEvent, useState } from "react";
 import { Link, useLocation } from "wouter";
-import { articles, categories, findArticle, findCategory, findProject, projects, siteDescription } from "@/data/portal";
+import { articles, categories, contactEmail, education, experiences, findArticle, findCategory, findProject, profileLinks, projects, siteDescription, skills, type Entry, type ExternalLink } from "@/data/portal";
 import { ArticleCard, AdSlot, PageIntro, PortalShell, ProjectCard, Prose, SectionHeading, SearchField, usePageMeta } from "@/components/portal/PortalShell";
 import { useAuth } from "@/_core/hooks/useAuth";
 import { trpc } from "@/lib/trpc";
+
+function ContentBlock({ eyebrow, title, entries }: { eyebrow: string; title: string; entries: Entry[] }) {
+  return <section className="section container about-grid"><div><SectionHeading eyebrow={eyebrow} title={title} /></div><div className="format-list">{entries.map(entry => <div key={entry.title}><strong>{entry.title}</strong><p>{entry.text}</p></div>)}</div></section>;
+}
+
+function ExternalLinks({ links }: { links: ExternalLink[] }) {
+  return <div className="hero-actions">{links.map(link => <a key={link.url} href={link.url} className="text-link" target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight size={16} /></a>)}</div>;
+}
 
 export function HomePage() {
   usePageMeta("LucianoRocha.dev.br — Tecnologia com mais contexto", siteDescription);
@@ -12,7 +20,7 @@ export function HomePage() {
   return <PortalShell>
     <main>
       <section className="hero container">
-        <div className="hero-copy"><span className="eyebrow accent-label">Publicação independente · 2026</span><h1>Tecnologia com mais <em>contexto.</em><br />Código com mais clareza.</h1><p>{siteDescription} Ideias para quem constrói, aprende e toma decisões no mundo digital.</p><div className="hero-actions"><Link href="/blog" className="button button-primary">Explorar os artigos <ArrowUpRight size={17} /></Link><Link href="/sobre" className="button button-quiet">Conhecer o projeto <ArrowUpRight size={17} /></Link></div></div>
+        <div className="hero-copy"><span className="eyebrow accent-label">Publicação independente · 2026</span><h1>Tecnologia com mais <em>contexto.</em><br />Código com mais clareza.</h1><p>Sou Luciano Rocha, desenvolvedor júnior com foco em backend. Venho do suporte técnico e da infraestrutura e construo projetos com APIs, bancos de dados e aplicações web.</p><div className="hero-actions"><Link href="/blog" className="button button-primary">Explorar os artigos <ArrowUpRight size={17} /></Link><Link href="/sobre" className="button button-quiet">Conhecer minha trajetória <ArrowUpRight size={17} /></Link></div></div>
         <div className="hero-art" aria-hidden="true"><div className="hero-art-grid" /><div className="hero-art-bracket">[<span>·</span>]</div><div className="hero-art-caption">Ponto de vista<br />em construção</div><div className="hero-art-index">01 / 04</div></div>
       </section>
       <div className="container hero-rule"><span>Notas sobre construir melhor</span><span>Scroll para explorar ↓</span></div>
@@ -49,20 +57,20 @@ export function ArticlePage({ slug }: { slug?: string }) {
 }
 
 export function ProjectsPage() {
-  usePageMeta("Projetos — LucianoRocha.dev.br", "Uma vitrine dos projetos independentes de Luciano Rocha.");
-  return <PortalShell><main><PageIntro eyebrow="Caderno de projetos" title="Ideias em construção" intro="Uma vitrine para projetos independentes. Os detalhes são publicados de forma progressiva, sempre a partir das informações fornecidas pelo proprietário."><span className="large-index">05</span></PageIntro><section className="section section-navy"><div className="container"><div className="project-grid project-grid-wide">{projects.map(project => <ProjectCard key={project.slug} project={project} />)}</div></div></section></main></PortalShell>;
+  usePageMeta("Projetos — LucianoRocha.dev.br", "Projetos de Luciano Rocha: problema, tecnologias, funcionalidades e decisões técnicas.");
+  return <PortalShell><main><PageIntro eyebrow="Caderno de projetos" title="Ideias em construção" intro="Projetos próprios e de portfólio, com o problema abordado, as tecnologias, as decisões técnicas e o código no GitHub."><span className="large-index">06</span></PageIntro><section className="section section-navy"><div className="container"><div className="project-grid project-grid-wide">{projects.map(project => <ProjectCard key={project.slug} project={project} />)}</div></div></section></main></PortalShell>;
 }
 
 export function ProjectPage({ slug }: { slug?: string }) {
   const project = findProject(slug);
   usePageMeta(project ? `${project.name} — Projetos — LucianoRocha.dev.br` : "Projeto — LucianoRocha.dev.br", project?.description ?? siteDescription);
   if (!project) return <NotFoundPage />;
-  return <PortalShell><main><section className="project-detail container"><Link href="/projetos" className="back-link"><ArrowLeft size={16} /> Voltar aos projetos</Link><div className="project-detail-grid"><div><span className="eyebrow accent-label">{project.eyebrow} / {project.number}</span><h1>{project.name}</h1><p className="article-lead">{project.description}</p><span className="status-badge">{project.status}</span></div><div className="project-detail-visual"><span>{project.number}</span><small>PROJECT / {project.name.toUpperCase()}</small></div></div><div className="project-note"><ShieldCheck size={19} /><p>Esta página está preparada para receber contexto, objetivos, tecnologias e resultados confirmados pelo proprietário. Nenhuma informação foi presumida.</p></div></section></main></PortalShell>;
+  return <PortalShell><main><section className="project-detail container"><Link href="/projetos" className="back-link"><ArrowLeft size={16} /> Voltar aos projetos</Link><div className="project-detail-grid"><div><span className="eyebrow accent-label">{project.eyebrow} / {project.number}</span><h1>{project.name}</h1><p className="article-lead">{project.description}</p><span className="status-badge">{project.status}</span></div><div className="project-detail-visual"><span>{project.number}</span><small>PROJECT / {project.name.toUpperCase()}</small></div></div><ExternalLinks links={project.links} /></section><ContentBlock eyebrow="Detalhes técnicos" title="Sobre o projeto" entries={[{ title: "Problema", text: project.problem }, { title: "Minha participação", text: project.role }, { title: "Tecnologias", text: project.technologies }, { title: "Principais funcionalidades", text: project.features }, { title: "Decisões técnicas", text: project.decisions }, ...(project.limits ? [{ title: "Estado atual", text: project.limits }] : [])]} /></main></PortalShell>;
 }
 
 export function AboutPage() {
-  usePageMeta("Sobre Luciano Rocha — LucianoRocha.dev.br", "Conheça a proposta editorial do portal LucianoRocha.dev.br.");
-  return <PortalShell><main><PageIntro eyebrow="O ponto de vista" title="Sobre este portal" intro="LucianoRocha.dev.br é uma publicação independente em construção, dedicada a tecnologia, desenvolvimento de software, carreira em TI e inovação."><span className="large-index">LR</span></PageIntro><section className="section container about-grid"><div className="about-statement"><span className="eyebrow accent-label">Uma publicação com identidade própria</span><h2>Menos ruído.<br /><em>Mais contexto.</em></h2></div><div className="prose"><p>Este portal nasce para organizar ideias e conversas sobre o trabalho de construir tecnologia. A proposta combina artigos, projetos independentes e um espaço aberto para parcerias que valorizem conteúdo útil.</p><p>A história profissional, a biografia e os detalhes dos projetos serão preenchidos pelo proprietário no painel de administração. A estrutura está pronta para crescer sem perder clareza.</p><Link href="/contato" className="text-link">Entrar em contato <ArrowUpRight size={16} /></Link></div></section><section className="section section-navy"><div className="container manifesto"><span className="eyebrow">Manifesto editorial</span><h2>Construir bem também é saber o que não precisa ser construído agora.</h2></div></section></main></PortalShell>;
+  usePageMeta("Sobre Luciano Rocha — LucianoRocha.dev.br", "Apresentação, trajetória, formação e conhecimentos técnicos de Luciano Rocha.");
+  return <PortalShell><main><PageIntro eyebrow="O ponto de vista" title="Sobre mim" intro="Sou Luciano Rocha, tecnólogo em Análise e Desenvolvimento de Sistemas e desenvolvedor júnior com foco em backend e conhecimentos full stack."><span className="large-index">LR</span></PageIntro><section className="section container about-grid"><div className="about-statement"><span className="eyebrow accent-label">Uma publicação com identidade própria</span><h2>Menos ruído.<br /><em>Mais contexto.</em></h2></div><div className="prose"><p>Estou direcionando minha carreira para o desenvolvimento de software. Minha maior experiência prática é com PHP e C#/.NET, e meus projetos mostram como construo aplicações e APIs e busco soluções técnicas.</p><p>Também tenho trajetória em suporte técnico e infraestrutura, e hoje atuo com suporte na Justiça Federal. Essa vivência desenvolveu minha capacidade de investigar incidentes, entender sistemas e buscar a causa dos problemas.</p><p>Neste site reúno meus projetos e artigos sobre desenvolvimento, carreira e ferramentas.</p><Link href="/contato" className="text-link">Entrar em contato <ArrowUpRight size={16} /></Link></div></section><ContentBlock eyebrow="Trajetória em tecnologia" title="Experiência em suporte e infraestrutura" entries={experiences} /><ContentBlock eyebrow="Formação" title="Base acadêmica" entries={education} /><ContentBlock eyebrow="Conhecimentos" title="Tecnologias e práticas" entries={skills} /><section className="section container"><SectionHeading eyebrow="Onde me encontrar" title="Código e contato" href="/projetos" linkLabel="Ver projetos" /><ExternalLinks links={profileLinks} /></section><section className="section section-navy"><div className="container manifesto"><span className="eyebrow">Manifesto editorial</span><h2>Construir bem também é saber o que não precisa ser construído agora.</h2></div></section></main></PortalShell>;
 }
 
 export function PartnershipsPage() {
@@ -73,8 +81,16 @@ export function PartnershipsPage() {
 export function ContactPage() {
   usePageMeta("Contato — LucianoRocha.dev.br", "Entre em contato com LucianoRocha.dev.br.");
   const [sent, setSent] = useState(false);
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSent(true); };
-  return <PortalShell><main><PageIntro eyebrow="Fale comigo" title="Vamos trocar uma ideia" intro="Mensagens sobre conteúdo, projetos, parcerias e oportunidades podem ser enviadas por este formulário."><Mail size={42} strokeWidth={1.2} /></PageIntro><section className="section container contact-layout"><form className="contact-form" onSubmit={handleSubmit}><label>Seu nome<input required name="name" placeholder="Como posso chamar você?" /></label><label>Seu e-mail<input required type="email" name="email" placeholder="voce@empresa.com" /></label><label>Assunto<select name="subject" defaultValue="parceria"><option value="parceria">Parceria e publicidade</option><option value="conteudo">Conteúdo editorial</option><option value="projeto">Projeto</option><option value="outro">Outro assunto</option></select></label><label>Mensagem<textarea required name="message" rows={6} placeholder="Conte um pouco mais..." /></label><button className="button button-primary" type="submit">Enviar mensagem <Send size={16} /></button>{sent && <p className="form-success"><Check size={16} /> Formulário pronto para integração com o canal de contato do proprietário.</p>}</form><aside className="contact-aside"><span className="eyebrow accent-label">Antes de enviar</span><h2>Clareza primeiro.</h2><p>Quanto mais contexto você compartilhar, melhor será a resposta. Este formulário já está preparado para receber uma integração de envio segura.</p><div className="contact-aside-rule" /><span className="eyebrow">Prazo de resposta</span><p>Será configurado pelo proprietário.</p></aside></section></main></PortalShell>;
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (contactEmail) {
+      const data = new FormData(event.currentTarget);
+      const body = `${data.get("message")}\n\n${data.get("name")} (${data.get("email")})`;
+      window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(`Contato pelo site: ${data.get("subject")}`)}&body=${encodeURIComponent(body)}`;
+    }
+    setSent(true);
+  };
+  return <PortalShell><main><PageIntro eyebrow="Fale comigo" title="Vamos trocar uma ideia" intro="Para oportunidades, projetos, conteúdo ou parcerias, fale comigo pelos canais desta página."><Mail size={42} strokeWidth={1.2} /></PageIntro><section className="section container contact-layout"><form className="contact-form" onSubmit={handleSubmit}><label>Seu nome<input required name="name" placeholder="Como posso chamar você?" /></label><label>Seu e-mail<input required type="email" name="email" placeholder="voce@empresa.com" /></label><label>Assunto<select name="subject" defaultValue="oportunidade"><option value="oportunidade">Oportunidade profissional</option><option value="parceria">Parceria e publicidade</option><option value="conteudo">Conteúdo editorial</option><option value="projeto">Projeto</option><option value="outro">Outro assunto</option></select></label><label>Mensagem<textarea required name="message" rows={6} placeholder="Conte um pouco mais..." /></label><button className="button button-primary" type="submit">Enviar mensagem <Send size={16} /></button>{sent && <p className="form-success"><Check size={16} /> {contactEmail ? "Abrindo seu aplicativo de e-mail para concluir o envio." : "O envio por este formulário ainda não está ativo. Fale comigo pelo LinkedIn."}</p>}</form><aside className="contact-aside"><span className="eyebrow accent-label">Antes de enviar</span><h2>Clareza primeiro.</h2><p>Quanto mais contexto você compartilhar, melhor será a resposta. </p><div className="contact-aside-rule" /><div className="footer-links"><span className="eyebrow">Canais profissionais</span>{profileLinks.slice(0, 2).map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div></aside></section></main></PortalShell>;
 }
 
 export function LegalPage({ type }: { type: "privacy" | "cookies" | "terms" }) {
