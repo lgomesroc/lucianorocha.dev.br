@@ -26,6 +26,23 @@ export type Project = {
   description: string;
   status: string;
   number: string;
+  problem: string;
+  role: string;
+  technologies: string;
+  features: string;
+  decisions: string;
+  limits?: string;
+  links: ExternalLink[];
+};
+
+export type ExternalLink = {
+  label: string;
+  url: string;
+};
+
+export type Entry = {
+  title: string;
+  text: string;
 };
 
 export const categories: Category[] = [
@@ -114,15 +131,143 @@ export const articles: Article[] = [
   },
 ];
 
+const projectRole = "Projeto próprio, desenvolvido por mim com apoio de IA. Revisei o código.";
+
 export const projects: Project[] = [
-  { slug: "ti-vagas", name: "TI Vagas", eyebrow: "Oportunidades", description: "Projeto independente apresentado nesta vitrine. A descrição detalhada será preenchida pelo proprietário.", status: "Em destaque", number: "01" },
-  { slug: "matchcv", name: "MatchCV", eyebrow: "Carreira", description: "Projeto independente apresentado nesta vitrine. A descrição detalhada será preenchida pelo proprietário.", status: "Projeto", number: "02" },
-  { slug: "bustrack", name: "BusTrack", eyebrow: "Mobilidade", description: "Projeto independente apresentado nesta vitrine. A descrição detalhada será preenchida pelo proprietário.", status: "Projeto", number: "03" },
-  { slug: "cloud-energy-monitor", name: "Cloud Energy Monitor", eyebrow: "Monitoramento", description: "Projeto independente apresentado nesta vitrine. A descrição detalhada será preenchida pelo proprietário.", status: "Projeto", number: "04" },
-  { slug: "service-flow-api", name: "Service Flow API", eyebrow: "Infraestrutura", description: "Projeto independente apresentado nesta vitrine. A descrição detalhada será preenchida pelo proprietário.", status: "Projeto", number: "05" },
+  {
+    slug: "ti-vagas",
+    name: "TI Vagas",
+    eyebrow: "Oportunidades",
+    description: "Portal que reúne e filtra vagas júnior de tecnologia coletadas em diferentes fontes.",
+    status: "Em destaque",
+    number: "01",
+    problem: "Vagas júnior de TI ficam espalhadas em várias plataformas e misturadas com anúncios incompatíveis.",
+    role: projectRole,
+    technologies: "PHP 8.3, Laravel 13, PostgreSQL, Blade, Tailwind CSS, Vite, Node.js, Playwright, GitHub Actions e Render.",
+    features: "Coleta em várias plataformas, filtro por área e senioridade, busca, regionalização, verificação de links de candidatura e instalação como aplicativo (PWA).",
+    decisions: "Um adaptador por fonte de vagas; coleta em filas; identificação de duplicatas principalmente pela URL de candidatura; localização validada no servidor.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/ti-vagas" },
+      { label: "Acessar o projeto", url: "https://ti-vagas.lucianorocha.dev.br" },
+    ],
+  },
+  {
+    slug: "bustrack",
+    name: "BusTrack",
+    eyebrow: "Mobilidade",
+    description: "Gestão de transporte de passageiros com C#/.NET, Angular e MongoDB.",
+    status: "Projeto",
+    number: "02",
+    problem: "Centralizar a gestão do transporte de passageiros: veículos, motoristas, rotas, passageiros e viagens.",
+    role: projectRole,
+    technologies: "C#, .NET 10, ASP.NET Core, Angular, TypeScript, MongoDB, Docker, GitHub Actions e Render.",
+    features: "Gestão de ônibus, motoristas, rotas, passageiros, viagens e contas de usuário.",
+    decisions: "Autenticação JWT; senhas com BCrypt; perfis USER e ADMIN, com edição e exclusão de registros operacionais restritas ao administrador; projetos separados por responsabilidade; deploy após o CI, com verificação de disponibilidade.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/BusTrack" },
+      { label: "Acessar o projeto", url: "https://bustrack-frontend-2cbs.onrender.com" },
+      { label: "Status da API", url: "https://bustrack-8yuy.onrender.com/api/Health" },
+    ],
+  },
+  {
+    slug: "bustrack-go",
+    name: "BusTrack-Go",
+    eyebrow: "Mobilidade",
+    description: "Gerenciamento de transporte urbano com API em Go, Vue.js e Oracle Database.",
+    status: "Projeto",
+    number: "03",
+    problem: "Organizar ônibus, linhas e viagens do transporte urbano.",
+    role: projectRole,
+    technologies: "Go, Vue 3, JavaScript, Oracle Database, Docker, GitHub Actions e Render.",
+    features: "Cadastro, consulta, edição e exclusão de ônibus; cadastro de linhas; registro de viagens; média de passageiros por linha.",
+    decisions: "Uso da biblioteca padrão do Go; camada Repository para a persistência; sem camada Service, pela baixa complexidade das operações; testes dos handlers com repositório falso.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/Bus-track-go" },
+      { label: "Acessar o projeto", url: "https://bus-track-go-frontend.onrender.com/" },
+    ],
+  },
+  {
+    slug: "matchcv",
+    name: "MatchCV",
+    eyebrow: "Carreira",
+    description: "Análise de compatibilidade entre currículo e descrição de vaga com apoio de IA.",
+    status: "Projeto",
+    number: "04",
+    problem: "Entender a compatibilidade entre um currículo e uma vaga, incluindo requisitos sem evidência e lacunas.",
+    role: projectRole,
+    technologies: "Python, FastAPI, Angular, TypeScript, SQL Server, Docker Compose, pytest, Playwright e GitHub Actions.",
+    features: "Envio de currículo em PDF, DOC, DOCX ou texto; análise de requisitos e lacunas; sugestões de melhoria; autenticação e cota mensal.",
+    decisions: "Processamento assíncrono com fila no banco; provedor de IA alternativo em falhas elegíveis; criptografia do conteúdo na fila; módulos separados por responsabilidade.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/MatchCV" },
+      { label: "Acessar o projeto", url: "https://matchcv-frontend-020d.onrender.com" },
+    ],
+  },
+  {
+    slug: "cloud-energy-monitor",
+    name: "Cloud Energy Monitor",
+    eyebrow: "Monitoramento",
+    description: "Estudo de arquitetura serverless para leituras de consumo de energia.",
+    status: "Estudo",
+    number: "05",
+    problem: "Registrar e consultar leituras de consumo de energia por dispositivo.",
+    role: projectRole,
+    technologies: "TypeScript, Node.js, Express, AWS CDK, Lambda, API Gateway, SQS, DynamoDB Local, Vitest e GitHub Actions.",
+    features: "Consulta de leituras, validação e envio de novas leituras para uma fila, e consumidor que valida as mensagens e registra logs.",
+    decisions: "Service e Repository reaproveitados entre Express e Lambda; fila para desacoplar o recebimento; infraestrutura definida como código.",
+    limits: "Projeto de estudo, sem implantação na AWS. A entrega contínua é simulada e o consumidor da fila ainda não grava as leituras no banco.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/cloud-energy-monitor" },
+    ],
+  },
+  {
+    slug: "service-flow-api",
+    name: "Service Flow API",
+    eyebrow: "Suporte técnico",
+    description: "API REST para registrar e acompanhar chamados de suporte técnico.",
+    status: "Projeto",
+    number: "06",
+    problem: "Registrar chamados de suporte técnico e controlar a evolução de cada um.",
+    role: projectRole,
+    technologies: "Java 21, Spring Boot 4, Spring Security, JWT, PostgreSQL, React, Docker, GitHub Actions, Render e Neon.",
+    features: "Cadastro e login, criação e atualização de chamados, controle de status, paginação, ordenação e documentação com Swagger.",
+    decisions: "Arquitetura em camadas com DTOs; transições de status validadas no serviço; sem rota de exclusão, para preservar o histórico.",
+    links: [
+      { label: "Código no GitHub", url: "https://github.com/lgomesroc/serviceflow-api" },
+      { label: "Acessar o projeto", url: "https://serviceflow-frontend-bmyj.onrender.com" },
+      { label: "Documentação Swagger", url: "https://serviceflow-api-a9jk.onrender.com/swagger-ui/index.html" },
+    ],
+  },
 ];
 
-export const siteDescription = "Uma publicação independente sobre tecnologia, desenvolvimento de software, carreira em TI e inovação.";
+export const siteDescription = "Portfólio e publicação de Luciano Rocha, desenvolvedor júnior com foco em backend: projetos, trajetória e artigos sobre tecnologia.";
+
+export const contactEmail: string = "";
+
+export const profileLinks: ExternalLink[] = [
+  { label: "GitHub", url: "https://github.com/lgomesroc" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/lgomesroc/" },
+  { label: "Newsletter Assuntos de Programação", url: "https://www.linkedin.com/newsletters/assuntos-de-programa%C3%A7%C3%A3o-7002440821278953472/" },
+];
+
+export const experiences: Entry[] = [
+  { title: "Justiça Federal, pela PC Service · dez/2025 – atual", text: "Suporte técnico." },
+  { title: "PC Service · jun/2025 – nov/2025", text: "Suporte N2, com atendimento ao call center e a pessoas de setores da PC Service e da Montreal." },
+  { title: "Atento · Field Service N2 · ago/2017 – jul/2019", text: "Atendimento de incidentes, monitoramento com ferramentas como Zabbix, uso de PowerShell e acompanhamento de SLAs." },
+];
+
+export const education: Entry[] = [
+  { title: "Tecnólogo em Análise e Desenvolvimento de Sistemas · jul/2023 – dez/2025", text: "UniFAVIP Wyden." },
+];
+
+export const skills: Entry[] = [
+  { title: "Backend", text: "PHP, Laravel, C#, .NET, APIs REST e autenticação JWT." },
+  { title: "Bancos de dados", text: "PostgreSQL e MySQL." },
+  { title: "Práticas", text: "Arquitetura de software, separação de responsabilidades, padrões de projeto e testes automatizados." },
+  { title: "Versionamento e entrega", text: "Git, GitHub, GitHub Actions e CI/CD." },
+  { title: "Suporte e infraestrutura", text: "Atendimento de incidentes, monitoramento com Zabbix, PowerShell e SLAs." },
+  { title: "Também usados em projetos", text: "Java, Spring Boot, Python, FastAPI, Go, TypeScript, Node.js, Angular, Vue, React, MongoDB, SQL Server, Oracle, DynamoDB, Docker e AWS CDK." },
+];
 
 export function findArticle(slug?: string) {
   return articles.find(article => article.slug === slug);
